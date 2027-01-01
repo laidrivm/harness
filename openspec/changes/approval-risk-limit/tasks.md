@@ -5,7 +5,7 @@ One group and one pull request, proposal included, on
 
 ## 1. The three limits, their pin and the docs
 
-- [ ] 1.1 Test first: in `bun/review-config.test.ts`, *the bot's approval*,
+- [x] 1.1 Test first: in `bun/review-config.test.ts`, *the bot's approval*,
       one case per key expects `reviews.auto_approvals.max_merge_risk` to be
       `low`, `min_blocking_severity` to be `major` and
       `allow_author_approval` to be `false`, each citing its scenario. Each
@@ -14,7 +14,7 @@ One group and one pull request, proposal included, on
       limits. Verify: `bun test bun/review-config.test.ts` passes. (Req:
       local-review-loop — The review bot's approval is the pull request's one
       approval)
-- [ ] 1.2 In `core/git-and-prs.md`, the bullet on the ruleset `main` says the
+- [x] 1.2 In `core/git-and-prs.md`, the bullet on the ruleset `main` says the
       approval needs a Merge Risk of Low or below and no open thread of a
       Major or Critical finding, what to do on a withheld approval, and that
       an author's `@coderabbitai approve` and `resolve` do nothing. In
