@@ -2,8 +2,8 @@
 
 ## Purpose
 The command that resolves the threads of the review bot's findings a session
-fixed, so the bot's approval, which waits on every one of its threads being
-resolved, does not wait on the user for a fix already on the pull request.
+fixed, so the bot's approval, which an open thread can hold back, does not
+wait on the user for a fix already on the pull request.
 
 ## Requirements
 
