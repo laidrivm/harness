@@ -116,11 +116,14 @@ entry, a hook or a CI check leaves this file the way it would leave
   which CodeRabbit gives once it has reviewed the latest commit, rates its
   Merge Risk Low or below and has no open thread of a Major or Critical
   finding, or of one with no severity; a push dismisses an approval given to
-  an earlier head. Where its summary says `Automatic approval withheld`, the
-  risk limit stopped it: fix the risk its **Merge Risk** line explains and
-  push, within the three rounds `review-toolkit.md` allows; where the rating
-  stays above Low, or none comes, hand the pull request to the user with that
-  line (unattended: card — hand it on with that line). The user's admin
+  an earlier head. Where its summary says `Automatic approval withheld`, act on
+  the reason below that heading. For an open thread, have it resolved as this
+  bullet says below. For the risk limit, fix the risk the **Merge Risk** line
+  explains and push, within the three rounds `review-toolkit.md` allows. Hand
+  the pull request to the user with the reason (unattended: card — hand it on
+  with the reason) where the rating stays above Low or none comes, and where
+  the pull request changes `reviews.auto_approvals`, which the bot never
+  approves. The user's admin
   bypass lifts all of it; an agent identity has none. The bot resolves no
   thread itself: the thread of a finding `/coderabbit` fixed is resolved by
   the session with `bun bun/work.ts resolve`, once `finish` has pushed the fix

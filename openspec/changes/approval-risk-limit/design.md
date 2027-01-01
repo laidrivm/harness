@@ -33,12 +33,13 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
    accepted: the user keeps the admin bypass, and can resolve threads one by
    one.
 4. **A withheld approval is fixed or handed over, never worked around.** The
-   doc sends the session to the risk the **Merge Risk** line explains, then
-   to a push, since CodeRabbit names no other way to lower a rating, and
-   holds those pushes to the review policy's three rounds. What stays above
-   Low, or gets no rating, goes to the user. CodeRabbit shows *Automatic
-   approval withheld* for a risk limit or an override alone; an open thread
-   or a failing check has wording of its own.
+   doc sends the session to the reason under *Automatic approval withheld*,
+   since CodeRabbit puts that heading over more than one: open threads on
+   #454 and #470, a changed `reviews.auto_approvals` on #493. For the risk
+   limit it goes to the risk the **Merge Risk** line explains, then to a
+   push, since CodeRabbit names no other way to lower a rating, and holds
+   those pushes to the review policy's three rounds. What stays above Low, or
+   gets no rating, goes to the user.
 5. **The skill's sentences stay true without the keys.** The `coderabbit`
    skill ships to repositories that set none of them, so it says that an open
    thread *can* hold the approval and names the key that decides.
@@ -51,12 +52,14 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
   Yes, for a trusted one.** Under the default *Configuration source*, Auto, a
   pull request from a branch of this repository, opened by an author with
   write access, is reviewed with its own branch's file
-  ([Choose the configuration branch](https://docs.coderabbit.ai/configuration/branch.md)),
-  and a change it makes to the risk limits applies to its own review
-  (*Approval risk limits*, *Where limits come from*). `allow_author_approval`
-  is the exception: the branch cannot turn it back on. Not read: which source
-  this repository's CodeRabbit settings name, and whether CodeRabbit counts
-  the GitHub App's pull requests as trusted.
+  ([Choose the configuration branch](https://docs.coderabbit.ai/configuration/branch.md)).
+  #493 was: its review names the source mode Auto and the branch's own file.
+  The approval did not follow. The notice on #493 says the pull request
+  changes `reviews.auto_approvals` from the target branch's configuration and
+  that CodeRabbit approves automatically only under the target branch's
+  settings. #493 tightens the limits; that loosening them is withheld the
+  same way is what the notice says, not something seen. Not read: whether
+  CodeRabbit counts the GitHub App's pull requests as trusted.
 - **Is the rating recomputed when threads are resolved with no new commit?
   Open.** The docs say each completed review produces a new rating and that
   lowering one takes a review of a new commit
@@ -67,11 +70,16 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
 
 ## Risks / Trade-offs
 
-- **An agent can loosen the limit in its own pull request**, and the pin with
-  it → today the user merges and sees the diff. Before agents merge by
-  themselves, the user sets *Configuration source* to *Default branch* and
-  turns off *Allow configuration changes from trusted PRs* in CodeRabbit's
-  repository settings, or an equivalent gate lands with that work.
+- **An agent can change how its own pull request is reviewed**, since the bot
+  reads the branch's `.coderabbit.yaml`. A change to `reviews.auto_approvals`
+  gets no approval; whether one to another key, such as a path filter that
+  hides a file from the review, does is not known → today the user merges and
+  sees the diff. Before agents merge by themselves, the user sets
+  *Configuration source* to *Default branch* and turns off *Allow
+  configuration changes from trusted PRs* in CodeRabbit's repository
+  settings, or an equivalent gate lands with that work.
+- **The bot approves no pull request that changes these limits, this one
+  included** → the user merges it with the bypass.
 - **An `overrides` entry could widen the limit without moving a pinned key**
   → none exists; not pinned.
 - **A head CodeRabbit cannot rate gets no approval** (#472 alone of the
