@@ -3,9 +3,9 @@
  * doc the rulebook indexes outside every configured guideline pattern, a
  * pattern that matches no tracked file, or a config the check cannot read.
  * Each reads, to the review bot, as a rulebook with nothing in it. Also fails
- * when the config turns the bot's approval off or its draft reviews on, or
- * when the instructions that keep the bot to contradictions in a change's
- * artefacts are gone.
+ * when the config turns the bot's approval off, moves one of its limits or
+ * turns its draft reviews on, or when the instructions that keep the bot to
+ * contradictions in a change's artefacts are gone.
  */
 import { afterAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -72,6 +72,18 @@ describe("the bot's approval", () => {
 		expect(at(read.config, "reviews.auto_review.drafts")).not.toBe(true);
 		// The schema's legacy alias of `auto_approvals.enabled`: one switch, one key.
 		expect(at(read.config, "reviews.request_changes_workflow")).toBeUndefined();
+	});
+
+	// spec: local-review-loop/the-config-lifts-the-merge-risk-limit local-review-loop/the-config-lets-a-minor-hold-the-approval
+	// spec: local-review-loop/the-config-lets-an-author-approve-by-command
+	test.each([
+		["max_merge_risk", "low"],
+		["min_blocking_severity", "major"],
+		["allow_author_approval", false],
+	])("its limit `%s` stays where the spec puts it", (key, value) => {
+		const read = parsed(root);
+		if (typeof read === "string") throw new Error(read);
+		expect(at(read.config, `reviews.auto_approvals.${key}`)).toBe(value);
 	});
 
 	// spec: local-review-loop/a-pull-request-past-the-default-pause
