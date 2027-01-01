@@ -121,10 +121,8 @@ entry, a hook or a CI check leaves this file the way it would leave
   bullet says below. For the risk limit, fix the risk the **Merge Risk** line
   explains and push, within the three rounds `review-toolkit.md` allows. Hand
   the pull request to the user with the reason (unattended: card — hand it on
-  with the reason) where the rating stays above Low or none comes, and where
-  the pull request changes `reviews.auto_approvals`, which the bot never
-  approves. The user's admin
-  bypass lifts all of it; an agent identity has none. The bot resolves no
+  with the reason) where the rating stays above Low or none comes. The user's
+  admin bypass lifts all of it; an agent identity has none. The bot resolves no
   thread itself: the thread of a finding `/coderabbit` fixed is resolved by
   the session with `bun bun/work.ts resolve`, once `finish` has pushed the fix
   (at once when the fix was already on the head). A thread whose finding is

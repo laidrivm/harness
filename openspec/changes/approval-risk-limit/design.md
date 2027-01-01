@@ -35,8 +35,9 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
 4. **A withheld approval is fixed or handed over, never worked around.** The
    doc sends the session to the reason under *Automatic approval withheld*,
    since CodeRabbit puts that heading over more than one: open threads on
-   #454 and #470, a changed `reviews.auto_approvals` on #493. For the risk
-   limit it goes to the risk the **Merge Risk** line explains, then to a
+   #454 and #470, a changed `reviews.auto_approvals` on #493's head
+   `0c3aac3`, whose review read the branch's own file. For the risk limit it
+   goes to the risk the **Merge Risk** line explains, then to a
    push, since CodeRabbit names no other way to lower a rating, and holds
    those pushes to the review policy's three rounds. What stays above Low, or
    gets no rating, goes to the user.
@@ -49,17 +50,19 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
 ## The two unknowns
 
 - **Does the bot read `.coderabbit.yaml` from the pull request's branch?
-  Yes, for a trusted one.** Under the default *Configuration source*, Auto, a
+  Not since 2027-01-01.** Under the default *Configuration source*, Auto, a
   pull request from a branch of this repository, opened by an author with
   write access, is reviewed with its own branch's file
   ([Choose the configuration branch](https://docs.coderabbit.ai/configuration/branch.md)).
-  #493 was: its review names the source mode Auto and the branch's own file.
-  The approval did not follow. The notice on #493 says the pull request
-  changes `reviews.auto_approvals` from the target branch's configuration and
-  that CodeRabbit approves automatically only under the target branch's
-  settings. #493 tightens the limits; that loosening them is withheld the
-  same way is what the notice says, not something seen. Not read: whether
-  CodeRabbit counts the GitHub App's pull requests as trusted.
+  #493's head `0c3aac3` was: its review names the source mode Auto and the
+  branch's own file, and the bot withheld its approval because the pull
+  request changes `reviews.auto_approvals`. On 2027-01-01 the user set the
+  source to *Default branch* and turned off *Allow configuration changes from
+  trusted PRs*. The next reviews of #493 and #494 name the source mode
+  Default branch and `main`'s file, and the bot approved #493's next head,
+  `1dd5672`, which still changes `reviews.auto_approvals`. That is one
+  approval of one pull request, and it tightens the limits; none that loosens
+  them was seen.
 - **Is the rating recomputed when threads are resolved with no new commit?
   Open.** The docs say each completed review produces a new rating and that
   lowering one takes a review of a new commit
@@ -70,16 +73,12 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
 
 ## Risks / Trade-offs
 
-- **An agent can change how its own pull request is reviewed**, since the bot
-  reads the branch's `.coderabbit.yaml`. A change to `reviews.auto_approvals`
-  gets no approval; whether one to another key, such as a path filter that
-  hides a file from the review, does is not known → today the user merges and
-  sees the diff. Before agents merge by themselves, the user sets
-  *Configuration source* to *Default branch* and turns off *Allow
-  configuration changes from trusted PRs* in CodeRabbit's repository
-  settings, or an equivalent gate lands with that work.
-- **The bot approves no pull request that changes these limits, this one
-  included** → the user merges it with the bypass.
+- **A bot that reads the branch's `.coderabbit.yaml` lets an agent change how
+  its own pull request is reviewed** → the two settings above have it read
+  `main`'s. They live in CodeRabbit's repository settings, so nothing in this
+  tree pins them.
+- **A pull request that changes these limits can be approved under `main`'s
+  current ones**, as #493 was → today the user merges and sees the diff.
 - **An `overrides` entry could widen the limit without moving a pinned key**
   → none exists; not pinned.
 - **A head CodeRabbit cannot rate gets no approval** (#472 alone of the
