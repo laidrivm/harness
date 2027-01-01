@@ -34,8 +34,11 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
    one.
 4. **A withheld approval is fixed or handed over, never worked around.** The
    doc sends the session to the risk the **Merge Risk** line explains, then
-   to a push, since CodeRabbit names no other way to lower a rating. What
-   stays above Low, or gets no rating, goes to the user.
+   to a push, since CodeRabbit names no other way to lower a rating, and
+   holds those pushes to the review policy's three rounds. What stays above
+   Low, or gets no rating, goes to the user. CodeRabbit shows *Automatic
+   approval withheld* for a risk limit or an override alone; an open thread
+   or a failing check has wording of its own.
 5. **The skill's sentences stay true without the keys.** The `coderabbit`
    skill ships to repositories that set none of them, so it says that an open
    thread *can* hold the approval and names the key that decides.

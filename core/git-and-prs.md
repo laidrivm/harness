@@ -116,14 +116,15 @@ entry, a hook or a CI check leaves this file the way it would leave
   which CodeRabbit gives once it has reviewed the latest commit, rates its
   Merge Risk Low or below and has no open thread of a Major or Critical
   finding, or of one with no severity; a push dismisses an approval given to
-  an earlier head. Where its summary says `Automatic approval withheld`, fix
-  the risk its **Merge Risk** line explains and push; where the rating stays
-  above Low, or none comes, hand the pull request to the user with that line
-  (unattended: card — hand it on with that line). The user's admin bypass
-  lifts all of it; an agent identity has none. The bot resolves no thread
-  itself: the thread of a finding `/coderabbit` fixed is resolved by the
-  session with `bun bun/work.ts resolve`, once `finish` has pushed the fix (at
-  once when the fix was already on the head). A thread whose finding is
+  an earlier head. Where its summary says `Automatic approval withheld`, the
+  risk limit stopped it: fix the risk its **Merge Risk** line explains and
+  push, within the three rounds `review-toolkit.md` allows; where the rating
+  stays above Low, or none comes, hand the pull request to the user with that
+  line (unattended: card — hand it on with that line). The user's admin
+  bypass lifts all of it; an agent identity has none. The bot resolves no
+  thread itself: the thread of a finding `/coderabbit` fixed is resolved by
+  the session with `bun bun/work.ts resolve`, once `finish` has pushed the fix
+  (at once when the fix was already on the head). A thread whose finding is
   dismissed is resolved by the user, by hand on that thread.
   `@coderabbitai resolve` and `@coderabbitai approve` each resolve every one
   of the bot's threads and can approve the PR; from its author the bot
