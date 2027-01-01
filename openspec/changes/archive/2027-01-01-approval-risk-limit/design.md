@@ -78,7 +78,9 @@ and [Automatic Approvals](https://docs.coderabbit.ai/pr-reviews/automatic-approv
   `main`'s. They live in CodeRabbit's repository settings, so nothing in this
   tree pins them.
 - **A pull request that changes these limits can be approved under `main`'s
-  current ones**, as #493 was → today the user merges and sees the diff.
+  current ones**, as #493 was → today the user merges and sees the diff. No
+  gate holds one that loosens them, so the work that lets agents merge by
+  themselves has to settle who merges it.
 - **An `overrides` entry could widen the limit without moving a pinned key**
   → none exists; not pinned.
 - **A head CodeRabbit cannot rate gets no approval** (#472 alone of the
